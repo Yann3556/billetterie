@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/page :: entete(${evenementId == null ? 'Créer un événement' : 'Modifier un événement'})}"></head>
+<body>
+<header th:replace="~{fragments/page :: navigation}"></header>
+<main>
+    <div th:replace="~{fragments/page :: messages}"></div>
+    <h1 th:text="${evenementId == null ? 'Créer un événement' : 'Modifier l''événement'}">Créer un événement</h1>
+
+    <form class="bloc formulaire" th:object="${form}" method="post"
+          th:action="${evenementId == null} ? @{/organisateur/evenements/nouveau} : @{/organisateur/evenements/{id}/modifier(id=${evenementId})}">
+        <p class="message erreur" role="alert" th:each="err : ${#fields.globalErrors()}" th:text="${err}">Erreur</p>
+        <div class="champ">
+            <label for="nom">Nom</label>
+            <input type="text" th:field="*{nom}">
+            <div class="faute" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}">Erreur</div>
+        </div>
+        <div class="champ">
+            <label for="description">Description</label>
+            <textarea rows="5" th:field="*{description}"></textarea>
+            <div class="faute" th:if="${#fields.hasErrors('description')}" th:errors="*{description}">Erreur</div>
+        </div>
+        <div class="champ">
+            <label for="date">Date et heure</label>
+            <input type="datetime-local" th:field="*{date}">
+            <div class="faute" th:if="${#fields.hasErrors('date')}" th:errors="*{date}">Erreur</div>
+        </div>
+        <div class="champ">
+            <label for="lieuId">Lieu</label>
+            <select th:field="*{lieuId}">
+                <option value="">Choisir un lieu</option>
+                <option th:each="l : ${lieux}" th:value="${l.id}"
+                        th:text="${l.nom + ', ' + l.ville + ' (' + l.capacite + ' places)'}">Grande Halle, Vannes</option>
+            </select>
+            <div class="faute" th:if="${#fields.hasErrors('lieuId')}" th:errors="*{lieuId}">Erreur</div>
+            <a th:href="@{/organisateur/lieux/nouveau}" href="#">Ajouter un lieu</a>
+        </div>
+        <div class="champ">
+            <label for="capaciteMax">Capacité maximale</label>
+            <input type="number" min="1" th:field="*{capaciteMax}">
+            <div class="faute" th:if="${#fields.hasErrors('capaciteMax')}" th:errors="*{capaciteMax}">Erreur</div>
+        </div>
+        <div class="actions">
+            <button class="bouton" type="submit">Enregistrer</button>
+            <a th:href="@{/organisateur}" href="#">Retour</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

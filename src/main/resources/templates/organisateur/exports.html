@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/page :: entete('Exports')}"></head>
+<body>
+<header th:replace="~{fragments/page :: navigation}"></header>
+<main>
+    <div th:replace="~{fragments/page :: messages}"></div>
+    <p><a th:href="@{/organisateur}" href="#">Espace organisateur</a></p>
+    <h1>Exporter les réservations</h1>
+    <p class="secondaire">Produit un fichier JSON des réservations et un fichier de statistiques. Un critère vide n'est pas appliqué.</p>
+
+    <form class="bloc" th:action="@{/organisateur/exports}" method="post">
+        <div class="ligne">
+            <div class="champ">
+                <label for="evenementId">Événement</label>
+                <select id="evenementId" name="evenementId">
+                    <option value="">Tous</option>
+                    <option th:each="e : ${evenements}" th:value="${e.id}" th:text="${e.nom}">Festival</option>
+                </select>
+            </div>
+            <div class="champ">
+                <label for="statut">Statut</label>
+                <select id="statut" name="statut">
+                    <option value="">Tous</option>
+                    <option value="CONFIRMEE">Confirmée</option>
+                    <option value="ANNULEE">Annulée</option>
+                </select>
+            </div>
+            <div class="champ"><label for="du">Réservées du</label><input id="du" name="du" type="date"></div>
+            <div class="champ"><label for="au">au</label><input id="au" name="au" type="date"></div>
+            <button class="bouton" type="submit">Lancer l'export</button>
+        </div>
+    </form>
+
+    <h2>Fichiers générés</h2>
+    <p th:if="${#lists.isEmpty(fichiers)}">Aucun export pour le moment.</p>
+    <div class="tableau" th:unless="${#lists.isEmpty(fichiers)}">
+        <table>
+            <tbody>
+            <tr th:each="f : ${fichiers}">
+                <td><a th:href="@{/organisateur/exports/{f}(f=${f})}" th:text="${f}" href="#">reservations_u2.json</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/page :: entete('Mes réservations')}"></head>
+<body>
+<header th:replace="~{fragments/page :: navigation}"></header>
+<main>
+    <div th:replace="~{fragments/page :: messages}"></div>
+    <h1>Mes réservations</h1>
+
+    <p th:if="${#lists.isEmpty(reservations)}">
+        Vous n'avez pas encore de réservation. <a th:href="@{/}" href="#">Voir les événements</a>
+    </p>
+
+    <div class="tableau" th:unless="${#lists.isEmpty(reservations)}">
+        <table>
+            <thead>
+            <tr>
+                <th>N°</th><th>Événement</th><th>Date de l'événement</th>
+                <th class="nombre">Billets</th><th class="nombre">Montant</th><th>Statut</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${reservations}">
+                <td><a th:href="@{/reservations/{id}(id=${r.id})}" th:text="${r.id}" href="#">1</a></td>
+                <td><a th:href="@{/reservations/{id}(id=${r.id})}" th:text="${r.evenementNom}" href="#">Festival</a></td>
+                <td th:text="${#temporals.format(r.evenementDate, 'dd/MM/yyyy HH:mm')}">04/01/2027 20:00</td>
+                <td class="nombre" th:text="${#lists.size(r.billets)}">2</td>
+                <td class="nombre" th:text="${#numbers.formatDecimal(r.montantTotal, 1, 'WHITESPACE', 2, 'COMMA') + ' €'}">30,00 €</td>
+                <td><span class="statut" th:classappend="${'statut-' + r.statut.name()}"
+                          th:text="${r.statut.name() == 'CONFIRMEE' ? 'Confirmée' : 'Annulée'}">Confirmée</span></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/page :: entete('Événements')}"></head>
+<body>
+<header th:replace="~{fragments/page :: navigation}"></header>
+<main>
+    <div th:replace="~{fragments/page :: messages}"></div>
+    <h1>Événements à venir</h1>
+
+    <form class="recherche" th:action="@{/}" method="get">
+        <input type="search" name="recherche" th:value="${recherche}" placeholder="Nom, lieu ou ville"
+               aria-label="Rechercher un événement">
+        <button class="bouton" type="submit">Rechercher</button>
+    </form>
+
+    <p th:if="${#lists.isEmpty(evenements)}">
+        Aucun événement ne correspond. <a th:href="@{/}" href="#">Voir tous les événements</a>
+    </p>
+
+    <ul class="liste">
+        <li th:each="e : ${evenements}">
+            <a class="ticket" th:href="@{/evenements/{id}(id=${e.id})}" href="#">
+                <span class="talon">
+                    <span class="jour" th:text="${#temporals.format(e.date, 'dd')}">14</span>
+                    <span th:text="${#temporals.format(e.date, 'MMM yyyy')}">janv. 2027</span>
+                    <span th:text="${#temporals.format(e.date, 'HH:mm')}">20:00</span>
+                </span>
+                <span class="corps">
+                    <h3 th:text="${e.nom}">Soirée Stand-up</h3>
+                    <span class="secondaire" th:text="${e.lieu.nom + ', ' + e.lieu.ville}">Le Petit Club, Angers</span>
+                    <p th:text="${#strings.abbreviate(e.description, 140)}">Quatre humoristes, une petite salle.</p>
+                </span>
+                <span class="prix">
+                    <strong th:if="${e.prixMin != null}"
+                            th:text="${'Dès ' + #numbers.formatDecimal(e.prixMin, 1, 'WHITESPACE', 2, 'COMMA') + ' €'}">Dès 15,00 €</strong>
+                    <span class="secondaire" th:if="${e.reservable}"
+                          th:text="${e.placesRestantes + ' places restantes'}">5 places restantes</span>
+                    <span class="secondaire" th:if="${!e.reservable and e.prixMin != null}">Complet</span>
+                    <span class="secondaire" th:if="${e.prixMin == null}">Bientôt en vente</span>
+                </span>
+            </a>
+        </li>
+    </ul>
+</main>
+</body>
+</html>

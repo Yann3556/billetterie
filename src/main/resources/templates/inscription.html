@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/page :: entete('Créer un compte')}"></head>
+<body>
+<header th:replace="~{fragments/page :: navigation}"></header>
+<main>
+    <h1>Créer un compte</h1>
+    <form class="bloc formulaire" th:action="@{/inscription}" th:object="${form}" method="post">
+        <div class="champ">
+            <label for="nom">Nom</label>
+            <input type="text" th:field="*{nom}" autocomplete="name">
+            <div class="faute" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}">Erreur</div>
+        </div>
+        <div class="champ">
+            <label for="email">Email</label>
+            <input type="email" th:field="*{email}" autocomplete="email">
+            <div class="faute" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Erreur</div>
+        </div>
+        <div class="champ">
+            <label for="motDePasse">Mot de passe (8 caractères minimum)</label>
+            <input type="password" th:field="*{motDePasse}" autocomplete="new-password">
+            <div class="faute" th:if="${#fields.hasErrors('motDePasse')}" th:errors="*{motDePasse}">Erreur</div>
+        </div>
+        <button class="bouton" type="submit">Créer le compte</button>
+    </form>
+</main>
+</body>
+</html>

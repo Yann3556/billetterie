@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/page :: entete('Erreur')}"></head>
+<body>
+<header th:replace="~{fragments/page :: navigation}"></header>
+<main>
+    <h1 th:text="${status == 404 ? 'Page introuvable' : (status == 403 ? 'Accès refusé' : 'Une erreur est survenue')}">Une erreur est survenue</h1>
+    <p th:if="${detail != null}" th:text="${detail}">Détail</p>
+    <p><a th:href="@{/}" href="#">Retour aux événements</a></p>
+</main>
+</body>
+</html>

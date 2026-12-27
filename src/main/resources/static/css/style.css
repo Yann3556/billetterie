@@ -1,0 +1,122 @@
+:root {
+    --encre: #1f2540;
+    --gris: #5c6280;
+    --trait: #d9dcea;
+    --fond: #f3f4fa;
+    --bleu: #3447c9;
+    --bleu-fonce: #2636a3;
+    --bleu-pale: #e6e9fb;
+    --vert: #1c7a4d;
+    --vert-pale: #e0f3e9;
+    --rouge: #b3283a;
+    --rouge-pale: #fbe6e9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--encre);
+    font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+a { color: var(--bleu); }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .4rem; }
+h2 { font-size: 1.25rem; margin: 2.2rem 0 .8rem; }
+p { margin: .4rem 0; }
+:focus-visible { outline: 3px solid #f2b632; outline-offset: 2px; }
+
+/* ---------- navigation ---------- */
+.nav { background: var(--encre); }
+.nav-contenu {
+    max-width: 1060px; margin: 0 auto; padding: .8rem 1.25rem;
+    display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.4rem;
+}
+.nav a { color: #fff; text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+.nav .marque { font-weight: 700; font-size: 1.15rem; margin-right: auto; }
+.nav .qui { color: #c3c8e4; }
+.nav form { margin: 0; }
+.nav button { background: none; border: 0; color: #fff; font: inherit; cursor: pointer; padding: 0; }
+.nav button:hover { text-decoration: underline; }
+
+main { max-width: 1060px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.entete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.secondaire { color: var(--gris); }
+
+/* ---------- messages ---------- */
+.message { padding: .8rem 1rem; border-radius: 8px; margin: 0 0 1.2rem; }
+.succes { background: var(--vert-pale); color: var(--vert); }
+.erreur { background: var(--rouge-pale); color: var(--rouge); }
+
+/* ---------- evenements : un talon de billet avec la date ---------- */
+.recherche { display: flex; gap: .6rem; margin: 1.2rem 0 1.6rem; max-width: 560px; }
+.recherche input { flex: 1; min-width: 0; }
+.liste { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+.ticket {
+    display: grid; grid-template-columns: 104px 1fr auto; background: #fff; color: inherit;
+    border-radius: 10px; text-decoration: none; overflow: hidden; border: 1px solid var(--trait);
+}
+.ticket:hover { border-color: var(--bleu); }
+.talon {
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    background: var(--bleu-pale); color: var(--bleu-fonce); padding: 1rem .5rem; text-align: center;
+    border-right: 2px dashed #b4bcef; line-height: 1.2;
+}
+.talon .jour { font-size: 2rem; font-weight: 700; }
+.corps { padding: 1rem 1.2rem; min-width: 0; }
+.corps h3 { margin: 0 0 .15rem; font-size: 1.15rem; }
+.prix { padding: 1rem 1.2rem; text-align: right; align-self: center; white-space: nowrap; }
+.prix strong { display: block; font-size: 1.1rem; }
+
+/* ---------- blocs et tableaux ---------- */
+.bloc { background: #fff; border: 1px solid var(--trait); border-radius: 10px; padding: 1.2rem 1.4rem; margin: 1rem 0; }
+.bloc h2:first-child { margin-top: 0; }
+.tableau { overflow-x: auto; background: #fff; border: 1px solid var(--trait); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .7rem 1rem; text-align: left; border-bottom: 1px solid var(--trait); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: 0; }
+th { color: var(--gris); font-weight: 600; font-size: .9rem; white-space: nowrap; }
+.nombre { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code { font-size: .9rem; overflow-wrap: anywhere; }
+
+.chiffres { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 1.2rem 0; }
+.chiffres dt { color: var(--gris); font-size: .9rem; }
+.chiffres dd { margin: 0; font-size: 1.5rem; font-weight: 700; }
+
+.statut { display: inline-block; padding: .1rem .6rem; border-radius: 20px; font-size: .85rem; font-weight: 600; white-space: nowrap; }
+.statut-CONFIRMEE, .statut-PUBLIE { background: var(--vert-pale); color: var(--vert); }
+.statut-ANNULEE, .statut-ANNULE { background: var(--rouge-pale); color: var(--rouge); }
+
+/* ---------- formulaires ---------- */
+input, select, textarea, .bouton { font: inherit; border-radius: 7px; padding: .5rem .75rem; }
+input, select { min-height: 2.7rem; }
+input, select, textarea { border: 1px solid #a9aecb; background: #fff; color: inherit; max-width: 100%; }
+td input { width: 9rem; }
+td input[type=number] { width: 6.5rem; }
+.formulaire { max-width: 560px; }
+.champ { margin: 0 0 1.1rem; }
+.champ label { display: block; font-weight: 600; margin-bottom: .25rem; }
+.champ input, .champ select, .champ textarea { width: 100%; }
+.champ .faute { color: var(--rouge); font-size: .92rem; }
+.ligne { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; }
+.ligne .champ { flex: 1 1 150px; margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.actions form { margin: 0; }
+.bouton {
+    display: inline-block; background: var(--bleu); color: #fff; border: 1px solid var(--bleu);
+    text-decoration: none; cursor: pointer; font-weight: 600; white-space: nowrap;
+}
+.bouton:hover { background: var(--bleu-fonce); }
+.bouton.clair { background: #fff; color: var(--bleu); }
+.bouton.clair:hover { background: var(--bleu-pale); }
+.bouton.danger { background: #fff; color: var(--rouge); border-color: var(--rouge); }
+.bouton.danger:hover { background: var(--rouge-pale); }
+
+@media (max-width: 640px) {
+    .ticket { grid-template-columns: 84px 1fr; }
+    .talon { grid-row: span 2; }
+    .prix { grid-column: 2; text-align: left; padding-top: 0; white-space: normal; }
+    .prix strong { display: inline; margin-right: .4rem; }
+}

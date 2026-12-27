@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="entete(titre)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titre} + ' - Billetterie'">Billetterie</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="../../static/css/style.css">
+</head>
+<body>
+
+<header th:fragment="navigation" class="nav">
+    <div class="nav-contenu">
+        <a class="marque" th:href="@{/}" href="#">Billetterie</a>
+        <a th:href="@{/}" href="#">Événements</a>
+        <a th:if="${moi != null}" th:href="@{/reservations}" href="#">Mes réservations</a>
+        <a th:if="${moi != null and moi.gestionnaire}" th:href="@{/organisateur}" href="#">Espace organisateur</a>
+        <a th:if="${moi == null}" th:href="@{/connexion}" href="#">Connexion</a>
+        <a th:if="${moi == null}" th:href="@{/inscription}" href="#">Créer un compte</a>
+        <span th:if="${moi != null}" class="qui" th:text="${moi.nom}">Alice Martin</span>
+        <form th:if="${moi != null}" th:action="@{/deconnexion}" method="post">
+            <button type="submit">Déconnexion</button>
+        </form>
+    </div>
+</header>
+
+<div th:fragment="messages">
+    <p th:if="${succes != null}" class="message succes" role="status" th:text="${succes}">Succès</p>
+    <p th:if="${erreur != null}" class="message erreur" role="alert" th:text="${erreur}">Erreur</p>
+</div>
+
+</body>
+</html>

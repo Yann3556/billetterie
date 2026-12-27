@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/page :: entete(${'Réservation ' + reservation.id})}"></head>
+<body>
+<header th:replace="~{fragments/page :: navigation}"></header>
+<main>
+    <div th:replace="~{fragments/page :: messages}"></div>
+    <div class="entete">
+        <div>
+            <h1 th:text="${'Réservation n° ' + reservation.id}">Réservation n° 1</h1>
+            <span class="statut" th:classappend="${'statut-' + reservation.statut.name()}"
+                  th:text="${reservation.statut.name() == 'CONFIRMEE' ? 'Confirmée' : 'Annulée'}">Confirmée</span>
+        </div>
+        <form th:if="${reservation.annulable}" th:action="@{/reservations/{id}/annuler(id=${reservation.id})}"
+              method="post" onsubmit="return confirm('Annuler définitivement cette réservation ?')">
+            <button class="bouton danger" type="submit">Annuler la réservation</button>
+        </form>
+    </div>
+
+    <div class="bloc">
+        <strong><a th:href="@{/evenements/{id}(id=${reservation.evenementId})}"
+                   th:text="${reservation.evenementNom}" href="#">Festival</a></strong>
+        <p th:text="${#temporals.format(reservation.evenementDate, 'EEEE d MMMM yyyy, HH:mm') + ', ' + reservation.lieu}">lundi 4 janvier 2027</p>
+        <p class="secondaire" th:text="${'Réservé le ' + #temporals.format(reservation.date, 'dd/MM/yyyy à HH:mm') + ' par ' + reservation.clientNom}">Réservé le 25/12/2026</p>
+    </div>
+
+    <h2>Billets</h2>
+    <div class="tableau">
+        <table>
+            <thead><tr><th>Code du billet</th><th>Catégorie</th><th class="nombre">Prix</th></tr></thead>
+            <tbody>
+            <tr th:each="b : ${reservation.billets}">
+                <td><code th:text="${b.code}">code</code></td>
+                <td th:text="${b.categorie}">Standard</td>
+                <td class="nombre" th:text="${#numbers.formatDecimal(b.prix, 1, 'WHITESPACE', 2, 'COMMA') + ' €'}">15,00 €</td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <td colspan="2"><strong>Total</strong></td>
+                <td class="nombre"><strong th:text="${#numbers.formatDecimal(reservation.montantTotal, 1, 'WHITESPACE', 2, 'COMMA') + ' €'}">30,00 €</strong></td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <h2>Historique</h2>
+    <div class="tableau">
+        <table>
+            <thead><tr><th>Date</th><th>Statut</th><th>Motif</th><th>Auteur</th></tr></thead>
+            <tbody>
+            <tr th:each="h : ${reservation.historique}">
+                <td th:text="${#temporals.format(h.date, 'dd/MM/yyyy HH:mm:ss')}">25/12/2026 15:00:00</td>
+                <td><span class="statut" th:classappend="${'statut-' + h.nouveauStatut.name()}"
+                          th:text="${h.nouveauStatut.name() == 'CONFIRMEE' ? 'Confirmée' : 'Annulée'}">Confirmée</span></td>
+                <td th:text="${h.motif}">Création de la réservation</td>
+                <td th:text="${h.auteur}">alice@exemple.fr</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

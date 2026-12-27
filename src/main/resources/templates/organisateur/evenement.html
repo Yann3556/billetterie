@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/page :: entete(${evenement.nom})}"></head>
+<body>
+<header th:replace="~{fragments/page :: navigation}"></header>
+<main th:with="modifiable=${evenement.statut.name() == 'PUBLIE'}">
+    <div th:replace="~{fragments/page :: messages}"></div>
+    <p><a th:href="@{/organisateur}" href="#">Tous mes événements</a></p>
+    <div class="entete">
+        <div>
+            <h1 th:text="${evenement.nom}">Festival</h1>
+            <p class="secondaire" th:text="${#temporals.format(evenement.date, 'dd/MM/yyyy HH:mm') + ', ' + evenement.lieu.nom + ', ' + evenement.lieu.ville}">04/01/2027</p>
+            <span class="statut" th:classappend="${'statut-' + evenement.statut.name()}"
+                  th:text="${modifiable ? 'Publié' : 'Annulé'}">Publié</span>
+        </div>
+        <div class="actions">
+            <a class="bouton clair" th:href="@{/evenements/{id}(id=${evenement.id})}" href="#">Voir la page publique</a>
+            <a class="bouton" th:if="${modifiable}"
+               th:href="@{/organisateur/evenements/{id}/modifier(id=${evenement.id})}" href="#">Modifier</a>
+            <form th:if="${modifiable}" th:action="@{/organisateur/evenements/{id}/supprimer(id=${evenement.id})}"
+                  method="post" onsubmit="return confirm('Supprimer cet événement ? Ses réservations seront annulées.')">
+                <button class="bouton danger" type="submit">Supprimer</button>
+            </form>
+        </div>
+    </div>
+
+    <dl class="chiffres">
+        <div><dt>Billets vendus</dt><dd th:text="${ventes.billetsVendus + ' / ' + ventes.capaciteMax}">6 / 1500</dd></div>
+        <div><dt>Remplissage</dt><dd th:text="${ventes.tauxRemplissage + ' %'}">1 %</dd></div>
+        <div><dt>Chiffre d'affaires</dt><dd th:text="${#numbers.formatDecimal(ventes.chiffreAffaires, 1, 'WHITESPACE', 2, 'COMMA') + ' €'}">225,00 €</dd></div>
+    </dl>
+
+    <h2>Catégories de billets</h2>
+    <div class="tableau">
+        <table>
+            <thead>
+            <tr>
+                <th>Nom</th><th>Tarif (€)</th><th>Places</th><th class="nombre">Vendus</th>
+                <th class="nombre">Restants</th><th class="nombre">Ventes</th><th th:if="${modifiable}">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(ventes.categories)}"><td colspan="7">Aucune catégorie : ajoutez-en une pour ouvrir la vente.</td></tr>
+            <!-- les champs d'une ligne sont rattaches a son formulaire par l'attribut form -->
+            <tr th:each="c : ${ventes.categories}" th:with="formId=${'categorie-' + c.categorieId}">
+                <td><input name="nom" required maxlength="50" aria-label="Nom" th:value="${c.categorie}" th:attr="form=${formId}" th:disabled="${!modifiable}"></td>
+                <td><input name="tarif" type="number" min="0" step="0.01" required aria-label="Tarif" th:value="${c.tarif}" th:attr="form=${formId}" th:disabled="${!modifiable}"></td>
+                <td><input name="nbPlaces" type="number" min="1" required aria-label="Places" th:value="${c.nbPlaces}" th:attr="form=${formId}" th:disabled="${!modifiable}"></td>
+                <td class="nombre" th:text="${c.vendus}">3</td>
+                <td class="nombre" th:text="${c.restantes}">997</td>
+                <td class="nombre" th:text="${#numbers.formatDecimal(c.chiffreAffaires, 1, 'WHITESPACE', 2, 'COMMA') + ' €'}">70,00 €</td>
+                <td th:if="${modifiable}">
+                    <div class="actions">
+                        <form th:id="${formId}" method="post"
+                              th:action="@{/organisateur/evenements/{id}/categories/{c}(id=${evenement.id},c=${c.categorieId})}">
+                            <button class="bouton clair" type="submit">Enregistrer</button>
+                        </form>
+                        <form method="post"
+                              th:action="@{/organisateur/evenements/{id}/categories/{c}/supprimer(id=${evenement.id},c=${c.categorieId})}">
+                            <button class="bouton danger" type="submit">Supprimer</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <form class="bloc" th:if="${modifiable}" method="post"
+          th:action="@{/organisateur/evenements/{id}/categories(id=${evenement.id})}">
+        <h2>Ajouter une catégorie</h2>
+        <div class="ligne">
+            <div class="champ"><label for="cat-nom">Nom</label><input id="cat-nom" name="nom" required maxlength="50" placeholder="Standard, VIP, Étudiant"></div>
+            <div class="champ"><label for="cat-tarif">Tarif (€)</label><input id="cat-tarif" name="tarif" type="number" min="0" step="0.01" required></div>
+            <div class="champ"><label for="cat-places">Places</label><input id="cat-places" name="nbPlaces" type="number" min="1" required></div>
+            <button class="bouton" type="submit">Ajouter</button>
+        </div>
+    </form>
+
+    <h2>Réservations</h2>
+    <p th:if="${#lists.isEmpty(reservations)}">Aucune réservation pour le moment.</p>
+    <div class="tableau" th:unless="${#lists.isEmpty(reservations)}">
+        <table>
+            <thead>
+            <tr><th>N°</th><th>Date</th><th>Client</th><th class="nombre">Billets</th><th class="nombre">Montant</th><th>Statut</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${reservations}">
+                <td><a th:href="@{/reservations/{id}(id=${r.id})}" th:text="${r.id}" href="#">1</a></td>
+                <td th:text="${#temporals.format(r.date, 'dd/MM/yyyy HH:mm')}">25/12/2026 15:00</td>
+                <td><span th:text="${r.clientNom}">Alice Martin</span><br><span class="secondaire" th:text="${r.clientEmail}">alice@exemple.fr</span></td>
+                <td class="nombre" th:text="${#lists.size(r.billets)}">2</td>
+                <td class="nombre" th:text="${#numbers.formatDecimal(r.montantTotal, 1, 'WHITESPACE', 2, 'COMMA') + ' €'}">70,00 €</td>
+                <td><span class="statut" th:classappend="${'statut-' + r.statut.name()}"
+                          th:text="${r.statut.name() == 'CONFIRMEE' ? 'Confirmée' : 'Annulée'}">Confirmée</span></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

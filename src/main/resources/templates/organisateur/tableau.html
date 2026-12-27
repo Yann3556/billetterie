@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/page :: entete('Espace organisateur')}"></head>
+<body>
+<header th:replace="~{fragments/page :: navigation}"></header>
+<main>
+    <div th:replace="~{fragments/page :: messages}"></div>
+    <div class="entete">
+        <h1>Espace organisateur</h1>
+        <div class="actions">
+            <a class="bouton clair" th:href="@{/organisateur/exports}" href="#">Exporter les réservations</a>
+            <a class="bouton" th:href="@{/organisateur/evenements/nouveau}" href="#">Créer un événement</a>
+        </div>
+    </div>
+
+    <p th:if="${#lists.isEmpty(evenements)}">Vous n'avez pas encore d'événement.</p>
+
+    <div class="tableau" style="margin-top:1.4rem" th:unless="${#lists.isEmpty(evenements)}">
+        <table>
+            <thead>
+            <tr><th>Événement</th><th>Date</th><th>Lieu</th><th class="nombre">Billets vendus</th><th>Statut</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="e : ${evenements}">
+                <td><a th:href="@{/organisateur/evenements/{id}(id=${e.id})}" th:text="${e.nom}" href="#">Festival</a></td>
+                <td th:text="${#temporals.format(e.date, 'dd/MM/yyyy HH:mm')}">04/01/2027 20:00</td>
+                <td th:text="${e.lieu.nom + ', ' + e.lieu.ville}">Grande Halle, Vannes</td>
+                <td class="nombre" th:text="${(e.capaciteMax - e.placesRestantes) + ' / ' + e.capaciteMax}">6 / 1500</td>
+                <td><span class="statut" th:classappend="${'statut-' + e.statut.name()}"
+                          th:text="${e.statut.name() == 'PUBLIE' ? 'Publié' : 'Annulé'}">Publié</span></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

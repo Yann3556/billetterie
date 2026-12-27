@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/page :: entete('Connexion')}"></head>
+<body>
+<header th:replace="~{fragments/page :: navigation}"></header>
+<main>
+    <div th:replace="~{fragments/page :: messages}"></div>
+    <h1>Connexion</h1>
+    <p class="message erreur" role="alert" th:if="${param.error != null}">Email ou mot de passe incorrect.</p>
+
+    <form class="bloc formulaire" th:action="@{/connexion}" method="post">
+        <div class="champ">
+            <label for="username">Email</label>
+            <input id="username" name="username" type="email" autocomplete="username" required autofocus>
+        </div>
+        <div class="champ">
+            <label for="password">Mot de passe</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="bouton" type="submit">Se connecter</button>
+    </form>
+    <p>Pas encore de compte ? <a th:href="@{/inscription}" href="#">Créer un compte</a></p>
+</main>
+</body>
+</html>

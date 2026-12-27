@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/page :: entete('Ajouter un lieu')}"></head>
+<body>
+<header th:replace="~{fragments/page :: navigation}"></header>
+<main>
+    <h1>Ajouter un lieu</h1>
+    <form class="bloc formulaire" th:action="@{/organisateur/lieux/nouveau}" th:object="${form}" method="post">
+        <div class="champ">
+            <label for="nom">Nom</label>
+            <input type="text" th:field="*{nom}">
+            <div class="faute" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}">Erreur</div>
+        </div>
+        <div class="champ">
+            <label for="adresse">Adresse</label>
+            <input type="text" th:field="*{adresse}">
+            <div class="faute" th:if="${#fields.hasErrors('adresse')}" th:errors="*{adresse}">Erreur</div>
+        </div>
+        <div class="champ">
+            <label for="ville">Ville</label>
+            <input type="text" th:field="*{ville}">
+            <div class="faute" th:if="${#fields.hasErrors('ville')}" th:errors="*{ville}">Erreur</div>
+        </div>
+        <div class="champ">
+            <label for="capacite">Capacité du lieu</label>
+            <input type="number" min="1" th:field="*{capacite}">
+            <div class="faute" th:if="${#fields.hasErrors('capacite')}" th:errors="*{capacite}">Erreur</div>
+        </div>
+        <div class="actions">
+            <button class="bouton" type="submit">Enregistrer</button>
+            <a th:href="@{/organisateur/evenements/nouveau}" href="#">Retour</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

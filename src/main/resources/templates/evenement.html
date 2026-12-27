@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/page :: entete(${evenement.nom})}"></head>
+<body>
+<header th:replace="~{fragments/page :: navigation}"></header>
+<main>
+    <div th:replace="~{fragments/page :: messages}"></div>
+    <p class="message erreur" th:if="${evenement.statut.name() == 'ANNULE'}">Cet événement est annulé.</p>
+
+    <h1 th:text="${evenement.nom}">Soirée Stand-up</h1>
+    <p class="secondaire">
+        <span th:text="${#temporals.format(evenement.date, 'EEEE d MMMM yyyy, HH:mm')}">lundi 4 janvier 2027, 20:00</span><br>
+        <span th:text="${evenement.lieu.nom + ', ' + evenement.lieu.adresse + ', ' + evenement.lieu.ville}">Le Petit Club, Angers</span><br>
+        Organisé par <span th:text="${evenement.organisateur}">Angers Événements</span>
+    </p>
+    <p th:text="${evenement.description}">Description</p>
+
+    <h2>Billets</h2>
+    <p th:if="${#lists.isEmpty(evenement.categories)}">La vente n'est pas encore ouverte.</p>
+
+    <form th:unless="${#lists.isEmpty(evenement.categories)}"
+          th:action="@{/evenements/{id}/reserver(id=${evenement.id})}" method="post">
+        <div class="tableau">
+            <table>
+                <thead>
+                <tr>
+                    <th>Catégorie</th>
+                    <th class="nombre">Tarif</th>
+                    <th class="nombre">Places restantes</th>
+                    <th th:if="${moi != null and evenement.reservable}">Quantité</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="c : ${evenement.categories}">
+                    <td th:text="${c.nom}">Standard</td>
+                    <td class="nombre" th:text="${#numbers.formatDecimal(c.tarif, 1, 'WHITESPACE', 2, 'COMMA') + ' €'}">15,00 €</td>
+                    <td class="nombre" th:text="${c.placesRestantes > 0 ? c.placesRestantes : 'Complet'}">5</td>
+                    <td th:if="${moi != null and evenement.reservable}">
+                        <input type="number" min="0" value="0" th:max="${maxBillets}"
+                               th:name="${'quantites[' + c.id + ']'}" th:disabled="${c.placesRestantes == 0}"
+                               th:attr="aria-label=${'Quantité ' + c.nom}">
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:if="${evenement.reservable}">
+            <p th:if="${moi != null}" class="actions" style="margin-top:1rem">
+                <button class="bouton" type="submit">Réserver</button>
+                <span class="secondaire" th:text="${maxBillets + ' billets maximum par réservation'}">10 billets maximum</span>
+            </p>
+            <p th:if="${moi == null}" style="margin-top:1rem">
+                <a class="bouton" th:href="@{/connexion}" href="#">Se connecter pour réserver</a>
+            </p>
+        </div>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Tout l'environnement : docker compose up --build
+# Seulement la base (application lancee depuis Eclipse) : docker compose up -d db
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: billetterie
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - donnees:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d billetterie"]
+      interval: 3s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/billetterie
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      EXPORT_DOSSIER: /app/exports
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./exports:/app/exports
+
+volumes:
+  donnees:
