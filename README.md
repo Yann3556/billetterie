@@ -5,7 +5,7 @@ Option choisie : **B, Spring Batch** (export JSON des réservations et statistiq
 
 ## Lancer dans Eclipse
 
-**Il faut :** Eclipse IDE for Java Developers (ou Enterprise Java) récent, un JDK 17 ou plus, et une connexion internet au premier import (Maven télécharge les bibliothèques).
+**Il faut :** Eclipse IDE for Java Developers (ou Enterprise Java) récent, un JDK 17 ou plus.
 
 1. Dézippez le projet.
 2. `File > Import > Maven > Existing Maven Projects`, choisissez le dossier `billetterie`, puis `Finish`.
