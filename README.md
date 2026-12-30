@@ -19,7 +19,7 @@ Option choisie : **B, Spring Batch** (export JSON des réservations et statistiq
 
 1. Dans pgAdmin, créez une base vide nommée `billetterie`. Les tables et les données de test sont créées au premier lancement.
 2. Si votre mot de passe n'est pas `postgres`, changez `spring.datasource.password` dans `src/main/resources/application.properties` :
-   remplacez `${DB_PASSWORD:postgres}` par `${DB_PASSWORD:votre_mot_de_passe}`.
+   remplacez `${DB_PASSWORD:postgres}` par `${DB_PASSWORD:votre_mot_de_passe}` de mon coté, sur mon pc le mdp est password.
 
 Avec Docker à la place : `docker compose up -d db`.
 
